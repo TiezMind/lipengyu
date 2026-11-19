@@ -174,6 +174,7 @@ h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2
 .pub-thumb{display:block; width:200px; aspect-ratio:16/10; object-fit:cover;
   border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-elev);
   box-shadow:var(--shadow-card); transition:transform .25s ease, box-shadow .25s ease;}
+.pub-thumb-contain{object-fit:contain; background:#fff;}
 .publication:hover .pub-thumb{transform:scale(1.035); box-shadow:var(--shadow-hover);}
 .pub-content{flex:1; min-width:0;}
 .pub-title{display:block; font-family:var(--font-head); font-size:1.08rem;
@@ -381,8 +382,9 @@ a.pub-title:hover{color:var(--link);}
       <p class="news-group-label">Recent Updates</p>
       <div class="news-scroll" tabindex="0" aria-label="Recent news, scrollable">
         <ul class="news-list">
+          <li><span class="news-date">2026/11</span><span>we propose <b>LookAway</b> and <b>ActiveForager</b> in the field of video understanding. Two papers are under review.</span></li>
           <li><span class="news-date">2026/08</span><span><b>LogicGraph</b> <span class="news-hl">accepted to EMNLP&nbsp;2026</span>.</span></li>
-          <li><span class="news-date">2026/07</span><span>Two papers under review: <b>GLaQ</b> and <b>QUMem</b>.</span></li>
+          <li><span class="news-date">2026/07</span><span>Two papers are under review: <b>GLaQ</b> and <b>QUMem</b>.</span></li>
           <li><span class="news-date">2026/07</span><span><b>AERO</b> <span class="news-hl">accepted to COLM&nbsp;2026</span>.</span></li>
           <li><span class="news-date">2026/06</span><span>Two papers under review: <b>Visual-OPSD</b> and <b>LogicGraph</b>.</span></li>
           <li><span class="news-date">2026/05</span><span>Two papers — <b>AGT<sup>AO</sup></b> (first author) and <b>PhysPRM</b> — <span class="news-hl">accepted to ACL&nbsp;2026</span>.</span></li>
@@ -429,7 +431,37 @@ a.pub-title:hover{color:var(--link);}
         </div>
       </article>
 
-      <!-- 3. EMDFNet -->
+      <!-- 3. LookAway -->
+      <article class="publication">
+        <a class="pub-thumb-wrap" href="https://github.com/TiezMind/LookAway" target="_blank" rel="noopener">
+          <img class="pub-thumb pub-thumb-contain" src="assets/teasers/lookaway.png" alt="LookAway compares full-video reasoning with reasoning from timestamped notes" loading="lazy"></a>
+        <div class="pub-content">
+          <a class="pub-title" href="https://github.com/TiezMind/LookAway" target="_blank" rel="noopener">Do Thinking VLMs Need to Keep Looking at Long Videos? Write It Down, Then Look Away</a>
+          <div class="pub-venue"><span class="status">Under Review</span></div>
+          <div class="pub-authors"><span class="me">Pengyu Li</span>, Zhitao Gao, Lingling Zhang, Heng Wang, Chengqian Ma, WenHao Wang, Wenxuan Huang, Chen Zheng, Jun Liu.</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2611.24259" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Paper</a>
+            <a href="https://github.com/TiezMind/LookAway" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. ActiveForager -->
+      <article class="publication">
+        <a class="pub-thumb-wrap" href="https://github.com/TiezMind/ActiveForager" target="_blank" rel="noopener">
+          <img class="pub-thumb pub-thumb-contain" src="assets/teasers/activeforager.png" alt="ActiveForager chooses whether to answer, zoom in, recall past frames, or wait" loading="lazy"></a>
+        <div class="pub-content">
+          <a class="pub-title" href="https://github.com/TiezMind/ActiveForager" target="_blank" rel="noopener">Look Closer, Look Back, or Wait for Agentic Streaming Video Understanding</a>
+          <div class="pub-venue"><span class="status">Under Review</span></div>
+          <div class="pub-authors"><span class="me">Pengyu Li</span>, Zhitao Gao, Lingling Zhang, Wenxuan Huang, YiCheng Xiao, Chen Zheng, Jun Liu.</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2611.24267" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Paper</a>
+            <a href="https://github.com/TiezMind/ActiveForager" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. EMDFNet -->
       <article class="publication">
         <a class="pub-thumb-wrap" href="https://github.com/TiezMind/EMDFNet" target="_blank" rel="noopener">
           <img class="pub-thumb" src="assets/teasers/emdfnet.png" alt="EMDFNet teaser"></a>
@@ -444,7 +476,7 @@ a.pub-title:hover{color:var(--link);}
         </div>
       </article>
 
-      <!-- 4. AERO -->
+      <!-- 6. AERO -->
       <article class="publication">
         <a class="pub-thumb-wrap" href="https://github.com/mira-ai-lab/AERO" target="_blank" rel="noopener">
           <img class="pub-thumb" src="assets/teasers/aero.png" alt="AERO teaser"></a>
@@ -459,7 +491,7 @@ a.pub-title:hover{color:var(--link);}
         </div>
       </article>
 
-      <!-- 5. PhysPRM -->
+      <!-- 7. PhysPRM -->
       <article class="publication">
         <span class="pub-thumb-wrap"><img class="pub-thumb" src="assets/teasers/physprm.png" alt="PhysPRM teaser"></span>
         <div class="pub-content">
@@ -473,7 +505,7 @@ a.pub-title:hover{color:var(--link);}
         </div>
       </article>
 
-      <!-- 6. LogicGraph -->
+      <!-- 8. LogicGraph -->
       <article class="publication">
         <a class="pub-thumb-wrap" href="https://github.com/kkkkarry/LogicGraph" target="_blank" rel="noopener">
           <img class="pub-thumb" src="assets/teasers/logicgraph.png" alt="LogicGraph teaser"></a>
@@ -488,7 +520,7 @@ a.pub-title:hover{color:var(--link);}
         </div>
       </article>
 
-      <!-- 7. GLaQ -->
+      <!-- 9. GLaQ -->
       <article class="publication">
         <a class="pub-thumb-wrap" href="https://arxiv.org/pdf/2608.15517v1" target="_blank" rel="noopener">
           <img class="pub-thumb" src="assets/teasers/glaq.png" alt="GLaQ teaser"></a>
@@ -502,7 +534,7 @@ a.pub-title:hover{color:var(--link);}
         </div>
       </article>
 
-      <!-- 8. QUMem -->
+      <!-- 10. QUMem -->
       <article class="publication">
         <a class="pub-thumb-wrap" href="https://arxiv.org/pdf/2608.16168v1" target="_blank" rel="noopener">
           <img class="pub-thumb" src="assets/teasers/qumem.png" alt="QUMem teaser"></a>
