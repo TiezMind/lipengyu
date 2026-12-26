@@ -139,7 +139,8 @@ h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2
   gap:12px; margin-bottom:7px;}
 .news-featured-head h3{margin:0; font-size:1.04rem;}
 .news-featured-cover{display:block; margin:4px 0 12px; border-radius:7px; overflow:hidden;}
-.news-featured-cover img{display:block; width:100%; height:132px; object-fit:contain;}
+.news-featured-cover img{display:block; width:100%; aspect-ratio:2.45; min-height:110px; object-fit:contain;}
+.news-featured-cover.seed-cover img{object-fit:cover;}
 #lifearena .news-featured-cover{background:#f9f8f3;}
 #lifeworld .news-featured-cover{background:#f1f9f7;}
 #lifeworld .news-featured-cover img{padding:7px;}
@@ -149,6 +150,8 @@ h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2
 .news-featured-card>p{margin:0; color:var(--text); font-size:.89rem; line-height:1.55;}
 .news-featured-card>.news-featured-contribution{margin-top:10px; padding-top:9px;
   border-top:1px solid var(--border); color:var(--text-muted); font-size:.84rem;}
+.news-featured-card:has(.news-featured-contribution){
+  display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0;}
 .news-featured-contribution b{color:var(--text-strong);}
 .news-featured-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; padding-top:10px;}
 .news-featured-links a{font-size:.76rem; font-weight:700; letter-spacing:.35px;
@@ -214,6 +217,9 @@ a.pub-title:hover{color:var(--link);}
   box-shadow:var(--shadow-card);}
 .entry-logo img{max-width:100%; max-height:100%; object-fit:contain;}
 .entry-logo .xiaohongshu-logo{width:100%; height:100%; object-fit:cover; border-radius:8px;}
+/* Show the Seed wordmark at the right of the official ByteDance Seed logo. */
+.entry-logo.seed-logo{padding:6px;}
+.entry-logo.seed-logo img{width:100%; height:17px; object-fit:cover; object-position:right;}
 .entry-body{flex:1; min-width:0;}
 .entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:2px 12px; flex-wrap:wrap;}
 .entry-role{font-weight:700; color:var(--text-strong); font-size:1.02rem;}
@@ -258,7 +264,6 @@ a.pub-title:hover{color:var(--link);}
   .sidebar{position:static;}
   .topnav-inner{padding:0 16px; gap:10px; height:54px;}
   .avatar{width:150px; height:150px;}
-  .news-featured-grid{grid-template-columns:1fr;}
   .honor-list{columns:1;}
   .publication{flex-direction:column; gap:14px;}
   .pub-thumb-wrap{flex:none; width:100%;}
@@ -270,9 +275,14 @@ a.pub-title:hover{color:var(--link);}
   .topnav-links{order:1; flex-basis:100%; justify-content:space-between;}
   .topnav-links a{padding:6px 0; font-size:clamp(.75rem,3.4vw,.88rem);}
 }
+@media (max-width:620px){
+  .news-featured-grid{grid-template-columns:1fr;}
+}
 @media (max-width:440px){
   /* The name above the links also leads to About. */
   .topnav-links a[href="#about"]{display:none;}
+  .dots-heading .separator{display:none;}
+  .dots-heading .entry-org{display:block;}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important; scroll-behavior:auto !important;}
@@ -352,7 +362,7 @@ a.pub-title:hover{color:var(--link);}
       <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> About Me</h2>
       <p class="lead">I’m pursuing an M.S. in Computer Technology at <b>Xi'an Jiaotong University</b>.
         I received my B.S. from Yanshan University, where I ranked <b>1st out of 191</b> students.</p>
-      <p>I’m an algorithm intern on <b>Dots Model Team 3</b> at <a href="#experience"><b>Xiaohongshu (rednote)</b></a>
+      <p>I’m an algorithm intern with <b>Dots Studio</b> at <a href="#experience"><b>Xiaohongshu (rednote)</b></a>
         through the <b>ACE Top Talent Program</b>. My work focuses on <b>agentic post-training</b>
         for long-horizon tasks and general-purpose coding agents. I previously interned at
         <b>ByteDance&nbsp;Seed</b> and <b>TikTok</b>.</p>
@@ -406,22 +416,28 @@ a.pub-title:hover{color:var(--link);}
       <div class="news-featured" aria-label="Featured work at ByteDance Seed">
         <p class="news-group-label">Featured at ByteDance Seed</p>
         <div class="news-featured-grid">
-          <article class="news-featured-card">
+          <article class="news-featured-card" id="seedrealtime">
             <div class="news-featured-head">
               <h3>SeedRealtime</h3>
               <span class="news-featured-date">2026/08</span>
             </div>
+            <a class="news-featured-cover seed-cover" href="https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction" target="_blank" rel="noopener">
+              <img src="assets/teasers/seedrealtime.webp" alt="SeedRealtime technical blog — an audio waveform in a camera viewfinder" loading="lazy">
+            </a>
             <p>A native audio-visual full-duplex LLM for continuous, omni-modal natural interaction.</p>
             <p class="news-featured-contribution"> Core contributor to VS2T capability transfer, bringing VT2T reasoning to audio-visual understanding and response.</p>
             <div class="news-featured-links">
               <a href="https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction" target="_blank" rel="noopener">Tech Blog</a>
             </div>
           </article>
-          <article class="news-featured-card">
+          <article class="news-featured-card" id="seed2-lite">
             <div class="news-featured-head">
               <h3>Seed2.0 Lite</h3>
               <span class="news-featured-date">2026/04</span>
             </div>
+            <a class="news-featured-cover seed-cover" href="https://seed.bytedance.com/en/seed2" target="_blank" rel="noopener">
+              <img src="assets/teasers/seed2-lite.webp" alt="Seed2.0 Lite on the official Seed2.0 model page" loading="lazy">
+            </a>
             <p>The Seed family's first omni-modal understanding model, unifying video, image, audio, and text.</p>
             <p class="news-featured-contribution"> Core contributor to dialect, foundational S2T reasoning, and long-context capabilities.</p>
             <div class="news-featured-links">
@@ -632,10 +648,10 @@ a.pub-title:hover{color:var(--link);}
         <div class="entry-logo"><img class="xiaohongshu-logo" src="assets/logos/xiaohongshu.png" alt="Xiaohongshu"></div>
         <div class="entry-body">
           <div class="entry-head">
-            <div><span class="entry-role">Algorithm Intern</span> · <span class="entry-org">Xiaohongshu</span></div>
+            <div class="dots-heading"><span class="entry-role">Dots Studio</span><span class="separator"> · </span><span class="entry-org">ACE Top Talent Program</span></div>
             <span class="entry-date">2026.12 – Present</span>
           </div>
-          <div class="entry-sub">Dots Model Team 3 · ACE Top Talent Program</div>
+          <div class="entry-sub">Algorithm Intern · Xiaohongshu</div>
           <p class="entry-desc">I post-train the Dots foundation models to help agents carry out long-horizon tasks
             and use code to solve a wide range of problems. I contributed to <a href="#lifearena">LifeArena</a>
             and <a href="#lifeworld">LifeWorld</a>.</p>
@@ -643,7 +659,7 @@ a.pub-title:hover{color:var(--link);}
       </div>
 
       <div class="entry">
-        <div class="entry-logo"><img src="assets/logos/bytedance.png" alt="ByteDance"></div>
+        <div class="entry-logo seed-logo"><img src="assets/logos/seed.png" alt="ByteDance Seed"></div>
         <div class="entry-body">
           <div class="entry-head">
             <div><span class="entry-role">Intern</span> · <span class="entry-org">ByteDance Seed</span></div>
