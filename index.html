@@ -29,7 +29,7 @@
   --link:#1F4E9B;      --link-hover:#16386F;
   --accent:#B42318;    --star:#D9A300;   --ok:#2E7D57;
   --border:#ECEEF1;    --border-strong:#DDE1E6;
-  --pill-bg:#EEF2F8;
+  --pill-bg:#EEF2F8;   --news-date-bg:#EAF1FB;
   --shadow-card:0 4px 14px rgba(20,23,28,.08);
   --shadow-hover:0 10px 26px rgba(20,23,28,.14);
   --radius:10px;
@@ -43,7 +43,7 @@
   --link:#6FA8FF;      --link-hover:#A9CBFF;
   --accent:#FF6B5E;    --star:#E6B800;   --ok:#4ECB8D;
   --border:#262B34;    --border-strong:#333A45;
-  --pill-bg:#1F242D;
+  --pill-bg:#1F242D;   --news-date-bg:#12233D;
   --shadow-card:0 4px 14px rgba(0,0,0,.35);
   --shadow-hover:0 10px 26px rgba(0,0,0,.55);
 }
@@ -130,11 +130,6 @@ h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2
 .collaboration-call strong,.collaboration-call a{color:var(--accent); font-weight:700;}
 
 /* ---------- news ---------- */
-#news{
-  --link:var(--accent);
-  --link-hover:color-mix(in srgb,var(--accent) 75%,var(--text-strong));
-  --news-date-bg:color-mix(in srgb,var(--accent) 9%,var(--surface));
-}
 #news a:hover{text-decoration:underline; text-underline-offset:3px;}
 .news-group-label{margin:0 0 9px; color:var(--text-muted); font-size:.76rem;
   font-weight:700; letter-spacing:.08em; text-transform:uppercase;}
@@ -179,7 +174,7 @@ h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2
 .news-date{flex:none; padding:2px 9px; border-radius:5px; height:fit-content;
   background:var(--news-date-bg); color:var(--link); font-family:var(--font-mono);
   font-size:.78rem; font-weight:700; font-feature-settings:"tnum"; white-space:nowrap;}
-.news-hl{color:var(--accent); font-weight:700;}
+.news-list a,.news-hl{color:var(--accent); font-weight:700;}
 
 /* ---------- publications ---------- */
 .pub-legend{font-size:.85rem; color:var(--text-muted); margin:-6px 0 16px;}
@@ -462,7 +457,7 @@ a.pub-title:hover{color:var(--link);}
           <li><span class="news-date">2026/12</span><span>At Dots Studio, we released <a href="#lifearena"><b>LifeArena</b></a> and <a href="#lifeworld"><b>LifeWorld</b></a> to evaluate AI agents on everyday tasks.</span></li>
           <li><span class="news-date">2026/12</span><span><a href="#visual-opsd"><b>Visual-OPSD</b></a> was <span class="news-hl">accepted to ICLR&nbsp;2027</span>.</span></li>
           <li><span class="news-date">2026/12</span><span>We released <a href="#closed-book-thinking"><b>Closed-Book Thinking</b></a>, a method that lets models reason from notes without rereading the full document at every decoding step.</span></li>
-          <li><span class="news-date">2026/12</span><span>In early December, I joined <a href="#experience"><b>Xiaohongshu</b></a> as an algorithm intern through the ACE Top Talent Program.</span></li>
+          <li><span class="news-date">2026/12</span><span>In early December, I joined <a href="#experience">Dots Studio</a> (Xiaohongshu) as an algorithm intern through the ACE Top Talent Program.</span></li>
           <li><span class="news-date">2026/11</span><span>We introduce <a href="https://tiezmind.github.io/LookAway/"><b>LookAway</b></a> and <a href="https://tiezmind.github.io/ActiveForager/"><b>ActiveForager</b></a> for video understanding. Both papers are under review.</span></li>
           <li><span class="news-date">2026/08</span><span><b>LogicGraph</b> <span class="news-hl">accepted to EMNLP&nbsp;2026</span>.</span></li>
           <li><span class="news-date">2026/07</span><span>Two papers are under review: <b>GLaQ</b> and <b>QUMem</b>.</span></li>
