@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pengyu Li (李鹏宇)</title>
-<meta name="description" content="Pengyu Li (李鹏宇) — M.S. student in Computer Technology at Xi'an Jiaotong University working on large language models, multimodal and omni-modal foundation models, and high-quality multimodal data synthesis.">
+<meta name="description" content="Pengyu Li (李鹏宇), M.S. student at Xi'an Jiaotong University and algorithm intern at Xiaohongshu. Research on agentic post-training and multimodal foundation models.">
 <meta name="author" content="Pengyu Li">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E9B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EPL%3C/text%3E%3C/svg%3E">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pengyu Li (李鹏宇)">
-<meta property="og:description" content="M.S. student at Xi'an Jiaotong University — LLMs, multimodal and omni-modal foundation models, data synthesis, and capability evaluation.">
+<meta property="og:description" content="M.S. student at Xi'an Jiaotong University and algorithm intern at Xiaohongshu, working on long-horizon tasks and general-purpose coding agents.">
 
 <!-- Fonts (degrade gracefully to system stack if the CDN is blocked) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,13 +131,18 @@ h1,h2,h3{font-family:var(--font-head); color:var(--text-strong); line-height:1.2
   font-weight:700; letter-spacing:.08em; text-transform:uppercase;}
 .news-featured{margin-bottom:18px;}
 .news-featured-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
-.news-featured-card{min-width:0; padding:15px 17px; border:1px solid var(--border-strong);
+.news-featured-card{min-width:0; scroll-margin-top:76px; padding:15px 17px; border:1px solid var(--border-strong);
   border-top:3px solid var(--link); border-radius:var(--radius);
   background:linear-gradient(145deg,color-mix(in srgb,var(--link) 7%,var(--surface)),var(--surface) 65%);
   box-shadow:var(--shadow-card); display:flex; flex-direction:column;}
 .news-featured-head{display:flex; align-items:baseline; justify-content:space-between;
   gap:12px; margin-bottom:7px;}
 .news-featured-head h3{margin:0; font-size:1.04rem;}
+.news-featured-cover{display:block; margin:4px 0 12px; border-radius:7px; overflow:hidden;}
+.news-featured-cover img{display:block; width:100%; height:132px; object-fit:contain;}
+#lifearena .news-featured-cover{background:#f9f8f3;}
+#lifeworld .news-featured-cover{background:#f1f9f7;}
+#lifeworld .news-featured-cover img{padding:7px;}
 .news-featured-date{flex:none; padding:1px 7px; border-radius:5px;
   background:var(--news-date-bg); color:var(--link); font-family:var(--font-mono);
   font-size:.72rem; font-weight:700; font-feature-settings:"tnum"; white-space:nowrap;}
@@ -208,13 +213,14 @@ a.pub-title:hover{color:var(--link);}
   border:1px solid var(--border); display:flex; align-items:center; justify-content:center; padding:9px;
   box-shadow:var(--shadow-card);}
 .entry-logo img{max-width:100%; max-height:100%; object-fit:contain;}
+.entry-logo .xiaohongshu-logo{width:100%; height:100%; object-fit:cover; border-radius:8px;}
 .entry-body{flex:1; min-width:0;}
-.entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;}
+.entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:2px 12px; flex-wrap:wrap;}
 .entry-role{font-weight:700; color:var(--text-strong); font-size:1.02rem;}
 .entry-org{color:var(--link); font-weight:600;}
 .entry-date{color:var(--text-muted); font-size:.86rem; font-family:var(--font-mono);
   font-feature-settings:"tnum"; white-space:nowrap;}
-.entry-sub{color:var(--text-muted); font-size:.9rem; margin:1px 0 8px;}
+.entry-sub{color:var(--text-muted); font-size:.9rem; margin:1px 0 8px; text-wrap:balance;}
 .entry-desc{font-size:.94rem; line-height:1.62; margin:0; color:var(--text);}
 
 /* ---------- honors ---------- */
@@ -257,6 +263,16 @@ a.pub-title:hover{color:var(--link);}
   .publication{flex-direction:column; gap:14px;}
   .pub-thumb-wrap{flex:none; width:100%;}
   .pub-thumb{width:100%; aspect-ratio:16/9;}
+}
+@media (max-width:720px){
+  html{scroll-padding-top:18px;}
+  .topnav-inner{height:auto; flex-wrap:wrap; justify-content:space-between; gap:0; padding:5px 14px 2px;}
+  .topnav-links{order:1; flex-basis:100%; justify-content:space-between;}
+  .topnav-links a{padding:6px 0; font-size:clamp(.75rem,3.4vw,.88rem);}
+}
+@media (max-width:440px){
+  /* The name above the links also leads to About. */
+  .topnav-links a[href="#about"]{display:none;}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important; scroll-behavior:auto !important;}
@@ -311,7 +327,7 @@ a.pub-title:hover{color:var(--link);}
   <aside class="sidebar">
     <img class="avatar" src="assets/avatar.jpg" alt="Portrait of Pengyu Li">
     <h1 class="name">Pengyu Li<span class="cn">李鹏宇</span></h1>
-    <p class="tagline">M.S. Student in <b>Computer Technology</b><br>LLMs · Multimodal &amp; Omni-modal Foundation Models</p>
+    <p class="tagline">M.S. Student in <b>Computer Technology</b><br>Algorithm Intern at <b>Xiaohongshu</b></p>
     <ul class="profile-info">
       <li><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg> Xi'an Jiaotong University</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Xi'an, China</li>
@@ -334,23 +350,59 @@ a.pub-title:hover{color:var(--link);}
 
     <section class="section" id="about">
       <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> About Me</h2>
-      <p class="lead">I am a first-year M.S. student in Computer Science &amp; Technology at
-        <b>Xi'an Jiaotong University</b>. I received my B.S. from Yanshan University, ranked
-        <b>1st out of 191</b>. My research focuses on <b>large language models</b> and
-        <b>multimodal / omni-modal foundation models</b>. I have interned at
-        <b>ByteDance&nbsp;Seed</b> and <b>TikTok</b>, working on high-quality data synthesis and
-        ablation for omni-modal models as well as large-scale multimodal content understanding.</p>
-      <p style="margin-bottom:0">My research interests include:</p>
+      <p class="lead">I’m pursuing an M.S. in Computer Technology at <b>Xi'an Jiaotong University</b>.
+        I received my B.S. from Yanshan University, where I ranked <b>1st out of 191</b> students.</p>
+      <p>I’m an algorithm intern on <b>Dots Model Team 3</b> at <a href="#experience"><b>Xiaohongshu (rednote)</b></a>
+        through the <b>ACE Top Talent Program</b>. My work focuses on <b>agentic post-training</b>
+        for long-horizon tasks and general-purpose coding agents. I previously interned at
+        <b>ByteDance&nbsp;Seed</b> and <b>TikTok</b>.</p>
+      <p style="margin-bottom:0"><b>Research interests</b></p>
       <ul class="intro-list">
-        <li>Multimodal &amp; Omni-modal Foundation Models</li>
+        <li>LLMs, AI Agents, Multimodal &amp; Omni-modal Foundation Models</li>
         <li>Continued Pre-training, Mid-training &amp; Post-training</li>
         <li>Data Curation, Ablation Studies &amp; Efficient Multimodal Reasoning</li>
       </ul>
-      <p class="collaboration-call"><strong>I am actively seeking research collaborations in LLMs and multimodal / omni-modal intelligence.</strong> I am deeply enthusiastic about ambitious, high-impact research—if our interests align, <a href="mailto:18032414931@163.com">please feel free to reach out</a>.</p>
+      <p class="collaboration-call"><strong>I welcome research collaborations on AI agents, LLMs, and multimodal or omni-modal models.</strong> If you work on related problems, <a href="mailto:18032414931@163.com">please get in touch</a>.</p>
     </section>
 
     <section class="section" id="news">
       <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg> News</h2>
+      <div class="news-featured" aria-label="Featured work at Xiaohongshu">
+        <p class="news-group-label">Featured at Xiaohongshu · Dots&nbsp;Studio</p>
+        <div class="news-featured-grid">
+          <article class="news-featured-card" id="lifearena">
+            <div class="news-featured-head">
+              <h3>LifeArena</h3>
+              <span class="news-featured-date">2026/12</span>
+            </div>
+            <a class="news-featured-cover" href="https://lifearena.dots.ai/" target="_blank" rel="noopener">
+              <img src="assets/teasers/lifearena.jpg" alt="LifeArena: A Human-Preference Evaluation Platform for AI Agents in Everyday Life">
+            </a>
+            <p>LifeArena evaluates AI agents’ creativity through blind pairwise comparisons. People vote on room designs, travel plans, and photo edits without seeing the agents’ names.</p>
+            <div class="news-featured-links">
+              <a href="https://lifearena.dots.ai/" target="_blank" rel="noopener">Website</a>
+              <a href="https://lifearena.dots.ai/#leaderboard" target="_blank" rel="noopener">Leaderboard</a>
+              <a href="https://github.com/Dots-Life/LifeArena" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+          <article class="news-featured-card" id="lifeworld">
+            <div class="news-featured-head">
+              <h3>LifeWorld</h3>
+              <span class="news-featured-date">2026/12</span>
+            </div>
+            <a class="news-featured-cover" href="https://dots-life.github.io/LifeWorld/" target="_blank" rel="noopener">
+              <img src="assets/teasers/lifeworld.png" alt="LifeWorld: An Executable Simulated Living Environment for Personal Agents">
+            </a>
+            <p>LifeWorld tests whether personal agents can plan across apps and follow through over several simulated days as messages arrive, orders ship, and schedules change.</p>
+            <div class="news-featured-links">
+              <a href="https://dots-life.github.io/LifeWorld/" target="_blank" rel="noopener">Website</a>
+              <a href="https://dots-life.github.io/LifeWorld/tasks.html" target="_blank" rel="noopener">Tasks</a>
+              <a href="https://huggingface.co/datasets/Dots-Life/LifeWorld" target="_blank" rel="noopener">Dataset</a>
+              <a href="https://github.com/Dots-Life/LifeWorld" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
       <div class="news-featured" aria-label="Featured work at ByteDance Seed">
         <p class="news-group-label">Featured at ByteDance Seed</p>
         <div class="news-featured-grid">
@@ -382,8 +434,10 @@ a.pub-title:hover{color:var(--link);}
       <p class="news-group-label">Recent Updates</p>
       <div class="news-scroll" tabindex="0" aria-label="Recent news, scrollable">
         <ul class="news-list">
+          <li><span class="news-date">2026/12</span><span>At Dots Studio, we released <a href="#lifearena"><b>LifeArena</b></a> and <a href="#lifeworld"><b>LifeWorld</b></a> to evaluate AI agents on everyday tasks.</span></li>
           <li><span class="news-date">2026/12</span><span><a href="#visual-opsd"><b>Visual-OPSD</b></a> was <span class="news-hl">accepted to ICLR&nbsp;2027</span>.</span></li>
           <li><span class="news-date">2026/12</span><span>We released <a href="#closed-book-thinking"><b>Closed-Book Thinking</b></a>, a method that lets models reason from notes without rereading the full document at every decoding step.</span></li>
+          <li><span class="news-date">2026/12</span><span>In early December, I joined <a href="#experience"><b>Xiaohongshu</b></a> as an algorithm intern through the ACE Top Talent Program.</span></li>
           <li><span class="news-date">2026/11</span><span>We introduce <a href="https://tiezmind.github.io/LookAway/"><b>LookAway</b></a> and <a href="https://tiezmind.github.io/ActiveForager/"><b>ActiveForager</b></a> for video understanding. Both papers are under review.</span></li>
           <li><span class="news-date">2026/08</span><span><b>LogicGraph</b> <span class="news-hl">accepted to EMNLP&nbsp;2026</span>.</span></li>
           <li><span class="news-date">2026/07</span><span>Two papers are under review: <b>GLaQ</b> and <b>QUMem</b>.</span></li>
@@ -575,11 +629,25 @@ a.pub-title:hover{color:var(--link);}
       <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-work"/></svg> Experience</h2>
 
       <div class="entry">
+        <div class="entry-logo"><img class="xiaohongshu-logo" src="assets/logos/xiaohongshu.png" alt="Xiaohongshu"></div>
+        <div class="entry-body">
+          <div class="entry-head">
+            <div><span class="entry-role">Algorithm Intern</span> · <span class="entry-org">Xiaohongshu</span></div>
+            <span class="entry-date">2026.12 – Present</span>
+          </div>
+          <div class="entry-sub">Dots Model Team 3 · ACE Top Talent Program</div>
+          <p class="entry-desc">I post-train the Dots foundation models to help agents carry out long-horizon tasks
+            and use code to solve a wide range of problems. I contributed to <a href="#lifearena">LifeArena</a>
+            and <a href="#lifeworld">LifeWorld</a>.</p>
+        </div>
+      </div>
+
+      <div class="entry">
         <div class="entry-logo"><img src="assets/logos/bytedance.png" alt="ByteDance"></div>
         <div class="entry-body">
           <div class="entry-head">
             <div><span class="entry-role">Intern</span> · <span class="entry-org">ByteDance Seed</span></div>
-            <span class="entry-date">2026.02 – Present</span>
+            <span class="entry-date">2026.02 – 2026.11</span>
           </div>
           <div class="entry-sub">Seed-Omni · Multimodal Data Synthesis &amp; Ablation</div>
           <p class="entry-desc">Focused on high-quality multimodal data synthesis and ablation studies for Seed-Omni, building efficient,
@@ -661,7 +729,7 @@ a.pub-title:hover{color:var(--link);}
 
     <footer class="footer">
       <p>© <span id="year"></span> Pengyu Li · Built as a single static page.<br>
-      Last updated August 2026. Thanks for visiting.</p>
+      Last updated December 2026. Thanks for visiting.</p>
     </footer>
   </main>
 </div>
